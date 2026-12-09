@@ -1,43 +1,89 @@
-// JavaScript shared by all pages.
 
-// 1. Show elements with the "reveal" class when they enter the screen.
+// ========================================
+// 1. REVEAL ANIMATION
+// ========================================
+
 const revealItems = document.querySelectorAll('.reveal');
 
 if ('IntersectionObserver' in window) {
-  const revealObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
 
-  revealItems.forEach((item) => revealObserver.observe(item));
+    const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+
+            entries.forEach((entry) => {
+
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+
+            });
+
+        },
+        { threshold: 0.12 }
+    );
+
+    revealItems.forEach((item) => {
+        revealObserver.observe(item);
+    });
+
 } else {
-  revealItems.forEach((item) => item.classList.add('is-visible'));
+
+    revealItems.forEach((item) => {
+        item.classList.add('is-visible');
+    });
+
 }
 
-// 2. Contact form: open the visitor's email app with a ready-to-send message.
-// Change this to the email address that should receive messages from the website.
+
+// ========================================
+// 2. CONTACT FORM
+// ========================================
+
 const contactForm = document.querySelector('#contactForm');
-const formStatus = document.querySelector('#formStatus');
 
-if (contactForm && formStatus) {
-  contactForm.addEventListener('submit', (event) => {
-    event.preventDefault();
+const formSuccess = document.querySelector('#formSuccess');
 
-    if (!contactForm.reportValidity()) {
-      return;
-    }
+const sendAnother = document.querySelector('#sendAnother');
 
-    const formData = new FormData(contactForm);
-    const name = String(formData.get('name') || '').trim();
-    const topic = String(formData.get('topic') || 'other').trim();
 
-    alert(`Terima kasih, ${name}! pesan kamu terkait "${topic}" berhasil terkirim.`);
+// Cek apakah elemen form tersedia.
+if (contactForm && formSuccess && sendAnother) {
 
-    formStatus.textContent = 'Pesan berhasil dikirim!';
-    contactForm.reset();
-  });
+    // Ketika tombol SEND MESSAGE ditekan.
+    contactForm.addEventListener('submit', (event) => {
+
+        event.preventDefault();
+
+        // Periksa apakah semua input valid.
+        if (!contactForm.reportValidity()) {
+            return;
+        }
+
+        // Sembunyikan form.
+        contactForm.hidden = true;
+
+        // Tampilkan pesan berhasil.
+        formSuccess.hidden = false;
+
+    });
+
+
+    // Ketika tombol KIRIM PESAN LAIN ditekan.
+    sendAnother.addEventListener('click', () => {
+
+        // Kosongkan semua input.
+        contactForm.reset();
+
+        // Sembunyikan pesan berhasil.
+        formSuccess.hidden = true;
+
+        // Tampilkan form kembali.
+        contactForm.hidden = false;
+
+        // Arahkan fokus ke input nama.
+        document.querySelector('#name').focus();
+
+    });
+
 }

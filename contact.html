@@ -52,32 +52,106 @@
 <a href="https://superlive.id/supermusic/artikel/news/mengenal-510-band-dan-lagu-hitsnya" rel="noopener" target="_blank">Superlive ↗</a>
 </div>
 </div>
+
 <div class="contact-panel reveal">
-<form class="contact-form" data-contact-form="true" id="contactForm">
-<div class="form-row">
-<label for="name">NAME</label>
-<input id="name" name="name" placeholder="Your name" required="" style="font-size: small" type="text"/>
+
+    <!-- FORM -->
+    <form class="contact-form" id="contactForm">
+
+        <div class="form-row">
+            <label for="name">NAME</label>
+            <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Your name"
+                maxlength="80"
+                required
+            />
+        </div>
+
+        <div class="form-row">
+            <label for="email">EMAIL</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="you@example.com"
+                maxlength="120"
+                required
+            />
+        </div>
+
+        <div class="form-row">
+            <label for="topic">TOPIC</label>
+
+            <select id="topic" name="topic" required>
+                <option value="" disabled selected>
+                    Choose a topic
+                </option>
+
+                <option value="Nonton konser bareng">
+                    Nonton konser bareng
+                </option>
+
+                <option value="Kritik">Kritik</option>
+                <option value="Saran">Saran</option>
+                <option value="Lainnya">Lainnya</option>
+            </select>
+        </div>
+
+        <div class="form-row">
+            <label for="message">MESSAGE</label>
+            <textarea
+                id="message"
+                name="message"
+                placeholder="Write something..."
+                rows="4"
+                maxlength="2000"
+                required
+            ></textarea>
+        </div>
+
+        <button class="submit-button" type="submit">
+            SEND MESSAGE <span>↗</span>
+        </button>
+
+    </form>
+
+
+    <!-- SUCCESS MESSAGE -->
+    <div
+        class="form-success"
+        id="formSuccess"
+        role="status"
+        aria-live="polite"
+        hidden
+    >
+
+        <div class="success-icon">✓</div>
+
+        <span class="success-label">MESSAGE RECEIVED</span>
+
+        <h3>Pesan Berhasil Dikirim!</h3>
+
+        <p>
+            Terima kasih sudah menghubungi 510 Fan Archive.
+            Senang bisa berbagi cerita dan pengalaman bersama
+            sesama penggemar 510.
+        </p>
+
+        <button
+            class="submit-button"
+            type="button"
+            id="sendAnother"
+        >
+            KIRIM PESAN LAIN <span>↗</span>
+        </button>
+
+    </div>
+
 </div>
-<div class="form-row">
-<label for="email">G-MAIL</label>
-<input id="email" name="email" placeholder="you@example.com" required="" style="font-size: small" type="email"/>
-</div>
-<div class="form-row">
-<label for="topic">TOPIC</label>
-<select id="topic" name="topic" style="font-size: small">
-<option value="concert">Nonton konser bareng</option>
-<option value="criticism">Kritik</option>
-<option value="suggestion">Saran</option>
-<option value="other">Lainnya</option>
-</select>
-</div>
-<div class="form-row">
-<label for="message">MESSAGE</label>
-<textarea id="message" name="message" placeholder="Write something..." required="" rows="4" style="font-size: small"></textarea>
-</div>
-<button class="submit-button" type="submit">
-                SEND MESSAGE <span>↗</span>
-</button>
+
 </form><p aria-live="polite" class="form-status" id="formStatus"></p>
 </div>
 </div>
